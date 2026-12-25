@@ -27,7 +27,7 @@ button{border:0;background:none;color:inherit;cursor:pointer;-webkit-appearance:
 #flap{transform-origin:50% 1%}
 #sprig{--needle:#9CC3A3;--stem:#C39F68}
 #art #seal{position:absolute;z-index:6;width:23%;left:38.5%;top:41%}
-#dedication{position:absolute;left:8%;right:8%;top:70%;bottom:5%;display:grid;place-items:center;font:400 min(1.5rem,9vw,36px)/1.15 Georgia,"Times New Roman",serif;color:var(--ivory)}
+#dedication{position:absolute;left:8%;right:8%;top:70%;bottom:5%;display:grid;place-items:center;font:400 min(1.5rem,7.6vw,32px)/1.15 Georgia,"Times New Roman",serif;color:var(--ivory)}
 #tap{display:inline-block;margin-top:30px;padding:0 0 4px;color:var(--green);border-bottom:1.5px solid var(--gold)}
 
 /* Snow, only behind the sealed envelope */
@@ -40,6 +40,7 @@ button{border:0;background:none;color:inherit;cursor:pointer;-webkit-appearance:
 .sheet{position:relative;max-width:calc(480px + 32px);margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .paper{position:relative;z-index:2;padding:clamp(24px,7vw,40px) clamp(22px,7vw,42px) 30px;background:linear-gradient(180deg,#FFFDF6,var(--ivory));border-radius:3px;box-shadow:0 0 0 1px rgba(150,115,55,.16),0 12px 30px rgba(70,50,15,.16);transform-origin:0 0;overflow-wrap:break-word}
 .paper h1{margin:0 0 .7em;font-size:1.4rem;line-height:1.25;font-weight:400;color:var(--green)}
+.paper h1,.subtitle{text-wrap:balance}
 .paper p,.gift p{text-wrap:pretty}
 .paper p{margin:0 0 .85em;font-size:1.06rem}
 .paper .closing{margin:1.2em 0 0}
@@ -73,3 +74,10 @@ summary{display:flex;margin-top:14px;padding:12px 18px;background:var(--wine);co
 summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){#snow{display:none}*{animation:none!important;scroll-behavior:auto!important}}
 @media (max-height:520px){.greeting-card{margin-top:4vh}}
+
+/* Pixel scene (rules below are written by tools/scene.py) */
+.scene{width:100%;max-width:300px;margin:10px auto 12px;background-repeat:no-repeat;image-rendering:pixelated}
+@keyframes frames{from{background-position:0 0}to{background-position:0 100%}}
+@media (prefers-reduced-motion:reduce){.scene{animation:none!important}}
+/* scene papas */.scene[style*="papas"]{aspect-ratio:112/72;background-size:100% 400%;animation:frames 1120ms steps(4,jump-none) infinite}
+/* scene family */.scene[style*="family"]{aspect-ratio:112/72;background-size:100% 800%;animation:frames 1720ms steps(8,jump-none) infinite}

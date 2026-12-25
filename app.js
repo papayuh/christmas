@@ -35,6 +35,12 @@
     $("body").appendChild(p);
   });
 
+  /* The little drawing: loaded early so it is ready when the ribbon opens. */
+  var scene = $("scene");
+  new Image().src = copy.scene;
+  scene.style.backgroundImage = "url(" + copy.scene + ")";
+  scene.setAttribute("aria-label", copy.alt);
+
   function voucher() {
     var url = window.voucherFrom(location.hash);
     show($("voucher"), !!url);
